@@ -17,6 +17,8 @@
 //   the first element is the string, the second one is the command.
 // - The output element is going to be a vector of strings.
 
+
+#[derive(Debug)]
 enum Command {
     Uppercase,
     Trim,
@@ -28,16 +30,45 @@ mod my_module {
 
     // TODO: Complete the function as described above.
     // pub fn transformer(input: ???) -> ??? { ??? }
+    pub fn transformer(input: Vec<(String, Command)>) -> Vec<String> {
+        let mut output: Vec<String> = Vec::new();
+
+        for (mut text, cmd) in input {
+            println!("{text}, {cmd:?}");
+            match cmd {
+                Command::Uppercase => output.push(text.to_uppercase()),
+                Command::Trim => output.push(text.trim().to_string()),
+                Command::Append(i) => {
+                    for _ in 0..i {
+                        text.push_str("bar");
+                    }
+                    output.push(text);
+                },
+            };
+        }
+        return output;
+    }
 }
 
 fn main() {
     // You can optionally experiment here.
+    use Command;
+    use crate::my_module::transformer;
+    let input = vec![
+        ("hello".to_string(), Command::Uppercase),
+        (" all roads lead to rome! ".to_string(), Command::Trim),
+        ("foo".to_string(), Command::Append(1)),
+        ("bar".to_string(), Command::Append(5)),
+    ];
+    let output = transformer(input);
+    println!("{output:?}");
+    
 }
 
 #[cfg(test)]
 mod tests {
     // TODO: What do we need to import to have `transformer` in scope?
-    // use ???;
+    use crate::my_module::transformer;
     use super::Command;
 
     #[test]
