@@ -5,6 +5,16 @@ fn array_and_vec() -> ([i32; 4], Vec<i32>) {
     // Use the vector macro.
     // let v = ???;
 
+    // let mut v = Vec::new();
+    // for i in a {
+    //     v.push(i);
+    // };
+
+    // clones a's items into v
+    // let v = a.to_vec();
+
+    let v = a.into_iter().collect();
+
     (a, v)
 }
 

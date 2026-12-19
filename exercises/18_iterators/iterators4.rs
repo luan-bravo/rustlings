@@ -10,6 +10,10 @@ fn factorial(num: u64) -> u64 {
     // - additional variables
     // For an extra challenge, don't use:
     // - recursion
+    (1..=num)
+        .into_iter()
+        // .fold(1, |acc, num| acc * num)
+        .product()
 }
 
 fn main() {

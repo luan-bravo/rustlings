@@ -21,7 +21,15 @@ fn total_cost(item_quantity: &str) -> Result<i32, ParseIntError> {
     let cost_per_item = 5;
 
     // TODO: Handle the error case as described above.
-    let qty = item_quantity.parse::<i32>();
+    let qty = item_quantity.parse::<i32>()?;
+
+    // let qty = match item_quantity.parse::<i32>() {
+    //     Ok(q) => q,
+    //     Err(e) => match e.kind() {
+    //         IntErrorKind::InvalidDigit => panic!("item_quantity was considered a InvalidDigit and could not be parsed into an i32: {:?}", e),
+    //         _ => panic!("item_quantity was not considered a InvalidDigit but could not be parsed into an integer: {:?}", e)
+    //     }
+    // };
 
     Ok(qty * cost_per_item + processing_fee)
 }

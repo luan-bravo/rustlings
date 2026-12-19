@@ -3,6 +3,9 @@ fn main() {
 
     // TODO: Destructure the `cat` tuple in one statement so that the println works.
     // let /* your pattern here */ = cat;
+    // let /* your pattern here */ = cat;
+    // let (name: &str, age: f64) =  cat;
+    let (name, age): (&str, f64) =  cat;
 
     println!("{name} is {age} years old");
 }
